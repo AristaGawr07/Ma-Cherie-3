@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Meses Juntos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1410 0%, #2a201a 40%, #1e1814 100%);
+            color: #e8d8c8;
+            min-height: 100vh;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(180, 140, 100, 0.05) 2px, transparent 2px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #f2e2d4, #d4b896, #c8a888);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title span {
+            font-size: 2.5rem;
+            display: inline-block;
+            animation: gentlePulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .memory-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 20px 0;
+        }
+        
+        .memory-item {
+            position: relative;
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            background: rgba(45, 35, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            transition: all 0.6s ease;
+            border: 1px solid rgba(180, 140, 100, 0.2);
+        }
+        
+        .text-memory {
+            background: rgba(35, 25, 20, 0.85);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #e8d8c8;
+            line-height: 1.7;
+            text-align: center;
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 4px solid rgba(180, 140, 100, 0.35);
+            border-right: 4px solid rgba(180, 140, 100, 0.35);
+            letter-spacing: 0.5px;
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .memory-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6);
+            background: rgba(55, 40, 32, 0.85);
+            border-color: rgba(180, 140, 100, 0.4);
+        }
+
+        .memory-divider {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(180, 140, 100, 0.4), rgba(180, 140, 100, 0.6), rgba(180, 140, 100, 0.4), transparent);
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+
+        .celebration-marker {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            margin-top: 20px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            background: rgba(120, 90, 60, 0.3);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(180, 140, 100, 0.2);
+        }
+
+        .signature-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            margin-top: 25px;
+            opacity: 0.7;
+            text-align: center;
+            border-top: 1px dashed rgba(180, 140, 100, 0.3);
+            padding-top: 18px;
+            color: #c8a888;
+        }
+
+        .emotional-word {
+            font-weight: 700;
+            color: #d4b896;
+            text-shadow: 0 0 8px rgba(180, 140, 100, 0.3);
+        }
+
+        .highlight-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #c8a888;
+            display: inline-block;
+            margin: 0 5px;
+            text-shadow: 0 0 10px rgba(180, 140, 100, 0.4);
+        }
+
+        /* ===== CORAZONES CAYENDO ===== */
+        .falling-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: fall linear infinite;
+            color: #c8a888;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== BOTÓN FLOTANTE ===== */
+        .floating-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .anniversary-btn {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #8a6a4a, #a88a6a);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(138, 106, 74, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .anniversary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(138, 106, 74, 0.6);
+            background: linear-gradient(135deg, #9a7a5a, #b89a7a);
+        }
+
+        .heart-icon {
+            margin-right: 8px;
+            font-size: 1.2em;
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3em;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Estrellas decorativas */
+        .star-decoration {
+            position: fixed;
+            font-size: 1.2rem;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 1;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.9); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 70px;
+                padding: 10px;
+            }
+            .title {
+                font-size: 3rem;
+            }
+            .title span {
+                font-size: 2rem;
+            }
+            .text-memory {
+                font-size: 1.3rem;
+                padding: 20px 15px;
+            }
+            .memory-item {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Estrellas decorativas -->
+    <div class="star-decoration" style="top: 15%; left: 5%;">✦</div>
+    <div class="star-decoration" style="bottom: 20%; right: 3%; animation-delay: 1s;">✨</div>
+    <div class="star-decoration" style="top: 40%; right: 8%; animation-delay: 2s;">🌙</div>
+    <div class="star-decoration" style="bottom: 30%; left: 10%; animation-delay: 0.5s;">💫</div>
+
+    <!-- CORAZONES CAYENDO -->
+    <div class="falling-hearts" id="fallingHearts"></div>
+
+    <!-- BOTÓN FLOTANTE -->
+    <div class="floating-button">
+        <a href="index.html" class="anniversary-btn">
+            <span class="heart-icon">❤️</span>
+            <span class="btn-text">Anivermeses</span>
+        </a>
+    </div>
+
+    <div class="container">
+        <h1 class="title">
+            <span>✦</span> 30 MESES <br>ENTRE RECUERDOS Y DUDAS <span>✦</span>
+        </h1>
+        
+        <div class="memory-container">
+            <!-- Mensaje 1 - Nostalgia y reconocimiento -->
+            <div class="memory-item text-memory">
+                "<span class="emotional-word">Treinta meses</span>. Hay días en que la nostalgia me invade y recuerdo todo lo que hemos vivido. Los viajes, las risas, los abrazos. Y sonrío, aunque a veces <span class="emotional-word">también duela</span>."
+                <div class="celebration-marker">❤️ 30 MESES ❤️</div>
+            </div>
+            
+            <!-- Mensaje 2 - Los viajes como recuerdo -->
+            <div class="memory-item text-memory">
+                "Recuerdo cada viaje a tu lado, cada paisaje que vimos juntos, cada momento en que el mundo parecía detenerse. <span class="emotional-word">Esos recuerdos son mi refugio</span> en los días en que la distancia pesa más."
+            </div>
+            
+            <!-- Mensaje 3 - Las dudas que llegan -->
+            <div class="memory-item text-memory">
+                "No voy a mentir: a veces las dudas me visitan. Me pregunto si tanto tiempo lejos <span class="emotional-word">está haciendo mella en nosotros</span>. Si el poco tiempo que compartimos es suficiente. Y me duele no tener todas las respuestas."
+            </div>
+
+            <div class="memory-divider"></div>
+
+            <!-- Mensaje 4 - La verdad a pesar de las dudas -->
+            <div class="memory-item text-memory">
+                "Pero entre todas las dudas, hay una certeza que no se tambalea: <span class="emotional-word">te quiero</span>. Y aunque no pueda estar a tu lado todo lo que quisiera, mi corazón <span class="emotional-word">sigue siendo tuyo</span>."
+            </div>
+
+            <!-- Mensaje 5 - Final nostálgico y honesto -->
+            <div class="memory-item text-memory">
+                "Gracias por estos <span class="highlight-number">30 meses</span>. Por los viajes, por los recuerdos, por aguantar mis ausencias y por <span class="emotional-word">quedarte a pesar de las dudas</span>. No sé qué nos depare el futuro, pero sí sé que cada momento contigo ha valido la pena."
+                <div class="signature-date">— 30 meses. Con nostalgia, con dudas, pero contigo. ❤️ —</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CORAZONES CAYENDO =====
+        const fallingContainer = document.getElementById('fallingHearts');
+        const heartColors = ['#c8a888', '#d4b896', '#b89878', '#e0c8a8', '#a88868'];
+        
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.innerHTML = '💛';
+            
+            const startX = Math.random() * 100;
+            const duration = 6 + Math.random() * 8;
+            const delay = Math.random() * 12;
+            const size = 16 + Math.random() * 22;
+            const color = heartColors[Math.floor(Math.random() * heartColors.length)];
+            
+            heart.style.left = `${startX}%`;
+            heart.style.fontSize = `${size}px`;
+            heart.style.color = color;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.animationDelay = `${delay}s`;
+            
+            fallingContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, (duration + delay) * 1000);
+        }
+        
+        setInterval(createFallingHeart, 600);
+        
+        for (let i = 0; i < 12; i++) {
+            setTimeout(createFallingHeart, i * 250);
+        }
+
+        // ===== EFECTO DE APARICIÓN =====
+        const items = document.querySelectorAll('.memory-item');
+        items.forEach((item, index) => {
+            item.style.animation = `floatIn 0.8s ease-out ${index * 0.25}s forwards`;
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatIn {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
