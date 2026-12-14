@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>31 Meses Juntos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #14180f 0%, #1e2416 40%, #171c12 100%);
+            color: #e6e0c8;
+            min-height: 100vh;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(160, 180, 120, 0.05) 2px, transparent 2px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f0ecc8, #d4c88a, #b8a86a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title span {
+            font-size: 2.5rem;
+            display: inline-block;
+            animation: gentlePulse 2.5s ease-in-out infinite;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #a8b878;
+            opacity: 0.8;
+            margin-bottom: 50px;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .memory-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 20px 0;
+        }
+
+        .memory-item {
+            position: relative;
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            background: rgba(38, 45, 28, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+            transition: all 0.6s ease;
+            border: 1px solid rgba(160, 180, 120, 0.2);
+        }
+
+        .text-memory {
+            background: rgba(28, 33, 20, 0.85);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #e6e0c8;
+            line-height: 1.7;
+            text-align: center;
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 4px solid rgba(160, 180, 120, 0.35);
+            border-right: 4px solid rgba(160, 180, 120, 0.35);
+            letter-spacing: 0.5px;
+            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .memory-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6);
+            background: rgba(48, 56, 36, 0.85);
+            border-color: rgba(160, 180, 120, 0.4);
+        }
+
+        .memory-divider {
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(160, 180, 120, 0.4), rgba(160, 180, 120, 0.6), rgba(160, 180, 120, 0.4), transparent);
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+
+        .celebration-marker {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            margin-top: 20px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            background: rgba(110, 130, 70, 0.3);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(160, 180, 120, 0.2);
+            color: #c8d8a0;
+        }
+
+        .signature-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            margin-top: 25px;
+            opacity: 0.7;
+            text-align: center;
+            border-top: 1px dashed rgba(160, 180, 120, 0.3);
+            padding-top: 18px;
+            color: #b8c888;
+        }
+
+        .emotional-word {
+            font-weight: 700;
+            color: #d4c88a;
+            text-shadow: 0 0 8px rgba(180, 200, 120, 0.3);
+        }
+
+        .highlight-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #c8d8a0;
+            display: inline-block;
+            margin: 0 5px;
+            text-shadow: 0 0 10px rgba(180, 200, 120, 0.4);
+        }
+
+        /* ===== HOJAS DE OLIVO CAYENDO ===== */
+        .falling-leaves {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .falling-leaf {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== BOTÓN FLOTANTE ===== */
+        .floating-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .anniversary-btn {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #6a7a4a, #8a9a6a);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(106, 122, 74, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .anniversary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(106, 122, 74, 0.6);
+            background: linear-gradient(135deg, #7a8a5a, #9aaa7a);
+        }
+
+        .heart-icon {
+            margin-right: 8px;
+            font-size: 1.2em;
+            animation: pulse 1.5s infinite;
+        }
+
+        .btn-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3em;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Estrellas decorativas */
+        .star-decoration {
+            position: fixed;
+            font-size: 1.2rem;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 1;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.9); }
+            50% { opacity: 0.4; transform: scale(1.1); }
+        }
+
+        /* Barra de confianza animada */
+        .trust-bar {
+            width: 80%;
+            max-width: 400px;
+            height: 6px;
+            background: rgba(160, 180, 120, 0.15);
+            border-radius: 10px;
+            margin: 30px auto 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        .trust-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6a7a4a, #b8c888, #d4c88a);
+            border-radius: 10px;
+            animation: fillTrust 3s ease-out 1s forwards;
+        }
+
+        @keyframes fillTrust {
+            to { width: 100%; }
+        }
+
+        .trust-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #a8b878;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin-top: 70px;
+                padding: 10px;
+            }
+            .title {
+                font-size: 2.8rem;
+            }
+            .title span {
+                font-size: 1.8rem;
+            }
+            .text-memory {
+                font-size: 1.3rem;
+                padding: 20px 15px;
+            }
+            .memory-item {
+                padding: 25px 15px;
+            }
+            .subtitle {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Estrellas decorativas -->
+    <div class="star-decoration" style="top: 15%; left: 5%;">✦</div>
+    <div class="star-decoration" style="bottom: 20%; right: 3%; animation-delay: 1s;">✨</div>
+    <div class="star-decoration" style="top: 40%; right: 8%; animation-delay: 2s;">🌙</div>
+    <div class="star-decoration" style="bottom: 30%; left: 10%; animation-delay: 0.5s;">🌟</div>
+
+    <!-- HOJAS DE OLIVO CAYENDO -->
+    <div class="falling-leaves" id="fallingLeaves"></div>
+
+    <!-- BOTÓN FLOTANTE -->
+    <div class="floating-button">
+        <a href="index.html" class="anniversary-btn">
+            <span class="heart-icon">💚</span>
+            <span class="btn-text">Anivermeses</span>
+        </a>
+    </div>
+
+    <div class="container">
+        <h1 class="title">
+            <span>✦</span> 31 MESES <br>CONFIANZA QUE CRECE <span>✦</span>
+        </h1>
+        <div class="subtitle">El último mes del año · Y seguimos aquí</div>
+
+        <div class="memory-container">
+            <!-- Mensaje 1 - La confianza como base -->
+            <div class="memory-item text-memory">
+                "Treinta y un meses. Si algo he aprendido en todo este tiempo es que la <span class="emotional-word">confianza no se grita: se construye</span>. Día tras día, llamada tras llamada, silencio tras silencio. Y la nuestra sigue en pie, más fuerte de lo que a veces creo."
+                <div class="celebration-marker">💚 31 MESES 💚</div>
+            </div>
+
+            <!-- Mensaje 2 - La distancia como prueba superada -->
+            <div class="memory-item text-memory">
+                "La distancia no ha sido fácil. Ha habido noches en que el teléfono pesa más que nunca y el abrazo que no llega se siente como un vacío. Pero aquí seguimos, <span class="emotional-word">eligiéndonos una y otra vez</span>, aunque los kilómetros no colaboren."
+            </div>
+
+            <!-- Mensaje 3 - El cariño que sostiene -->
+            <div class="memory-item text-memory">
+                "Y es que el cariño no entiende de mapas. Se cuela en un mensaje a medianoche, en un audio con la voz dormida, en un '¿ya comiste?' que significa 'me importas'. <span class="emotional-word">Tu cariño me sostiene</span> incluso cuando no puedo tocarte."
+            </div>
+
+            <div class="memory-divider"></div>
+
+            <!-- Mensaje 4 - La certeza de seguir -->
+            <div class="memory-item text-memory">
+                "No sé cuántos meses más nos esperan así, separados por lo que sea. Pero sí sé algo: <span class="emotional-word">quiero seguir estando lejos de ti contigo</span>. Porque estar lejos de ti es difícil, pero estar sin ti sería imposible. Y eso lo tengo clarísimo."
+            </div>
+
+            <!-- Mensaje 5 - Cierre de año y promesa -->
+            <div class="memory-item text-memory">
+                "Este es el <span class="highlight-number">último mes del año</span>, y lo cierro mirando atrás con orgullo: sobrevivimos a la distancia, a las dudas, a los días grises. Y miro adelante con la promesa de <span class="emotional-word">seguir dándote cariño</span>, de seguir confiando, de seguir eligiéndote. <br><br>Gracias por estos <span class="highlight-number">31 meses</span>. Por la paciencia, por el amor a distancia, por no soltarme nunca la mano aunque esté a kilómetros."
+                <div class="signature-date">— 31 meses. Lejos, pero contigo. Y así quiero seguir. 💚✨ —</div>
+            </div>
+
+            <!-- Barra de confianza -->
+            <div class="trust-bar">
+                <div class="trust-bar-fill"></div>
+            </div>
+            <div class="trust-label">Confianza al 100% · Y subiendo</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== HOJAS DE OLIVO CAYENDO =====
+        const fallingContainer = document.getElementById('fallingLeaves');
+        const leafEmojis = ['🌿', '🍃', '💚', '✨', '🌾', '💛'];
+        
+        function createFallingLeaf() {
+            const leaf = document.createElement('div');
+            leaf.className = 'falling-leaf';
+            leaf.innerHTML = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+            
+            const startX = Math.random() * 100;
+            const duration = 8 + Math.random() * 10;
+            const delay = Math.random() * 12;
+            const size = 14 + Math.random() * 18;
+            
+            leaf.style.left = `${startX}%`;
+            leaf.style.fontSize = `${size}px`;
+            leaf.style.animationDuration = `${duration}s`;
+            leaf.style.animationDelay = `${delay}s`;
+            leaf.style.opacity = (0.15 + Math.random() * 0.25).toFixed(2);
+            
+            fallingContainer.appendChild(leaf);
+            
+            setTimeout(() => {
+                leaf.remove();
+            }, (duration + delay) * 1000);
+        }
+        
+        setInterval(createFallingLeaf, 700);
+        
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFallingLeaf, i * 300);
+        }
+
+        // ===== EFECTO DE APARICIÓN =====
+        const items = document.querySelectorAll('.memory-item');
+        items.forEach((item, index) => {
+            item.style.animation = `floatIn 0.8s ease-out ${index * 0.25}s forwards`;
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatIn {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
